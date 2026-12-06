@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+	<persistence-unit name="SocialLink_BibliotecaPropia" transaction-type="RESOURCE_LOCAL">
+	<class></class>
+		<properties>
+			<property name="javax.persistence.jdbc.url" value="jdbc:mariadb://localhost:3306/SocialLink_BibliotecaPropia"/>
+			<property name="javax.persistence.jdbc.user" value="SocialLink"/>
+			<property name="javax.persistence.jdbc.password" value="12345678"/>
+			<property name="javax.persistence.jdbc.driver" value="org.mariadb.jdbc.Driver"/>
+			<property name="hibernate.dialect" value="org.hibernate.dialect.MariaDB102Dialect"/>
+			<property name="hibernate.connection.driver_class" value="org.mariadb.jdbc.Driver"/>
+			<property name="hibernate.show_sql" value="true"/>
+			<property name="hibernate.format_sql" value="true"/>
+			<property name="hibernate.hbm2ddl.auto" value="create"/>
+		</properties>
+	</persistence-unit>
+</persistence>
+
+<!--http://localhost/phpmyadmin/index.php?route=/database/sql&db=SocialLink_BibliotecaPropia-->

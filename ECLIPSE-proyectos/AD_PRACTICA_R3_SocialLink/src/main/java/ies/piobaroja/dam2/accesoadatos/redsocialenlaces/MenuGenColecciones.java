@@ -1,0 +1,129 @@
+package ies.piobaroja.dam2.accesoadatos.redsocialenlaces;
+
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.JFrame;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
+
+import ies.piobaroja.dam2.accesoadatos.redsocialenlaces.vista.ConsultarBloqueVista;
+import ies.piobaroja.dam2.accesoadatos.redsocialenlaces.vista.ConsultarCarpetaVista;
+import ies.piobaroja.dam2.accesoadatos.redsocialenlaces.vista.CrearBloqueVista;
+import ies.piobaroja.dam2.accesoadatos.redsocialenlaces.vista.CrearCarpetaVista;
+import ies.piobaroja.dam2.accesoadatos.redsocialenlaces.vista.EliminarBloqueVista;
+import ies.piobaroja.dam2.accesoadatos.redsocialenlaces.vista.EliminarCarpetaVista;
+import ies.piobaroja.dam2.accesoadatos.redsocialenlaces.vista.ModificarBloqueVista;
+import ies.piobaroja.dam2.accesoadatos.redsocialenlaces.vista.ModificarCarpetaVista;
+
+import javax.swing.JMenu;
+import javax.swing.JLabel;
+import java.awt.Font;
+import java.awt.TextField;
+
+public class MenuGenColecciones extends JFrame implements ActionListener {
+
+	private static final long serialVersionUID = 1L;
+
+	private JMenuItem mntmCrearBloque;
+	private JMenuItem mntmEliminarBloque;
+	private JMenuItem mntmModificarBloque;
+	private JMenuItem mntmConsultarBloque;
+
+	private JMenuItem mntmCrearCarpeta;
+	private JMenuItem mntmEliminarCarpeta;
+	private JMenuItem mntmModificarCarpeta;
+	private JMenuItem mntmConsultarCarpeta;
+
+	public MenuGenColecciones() {
+
+		setTitle("Biblioteca Propia");
+
+		JMenuBar menuBar = new JMenuBar();
+		setJMenuBar(menuBar);
+
+		JMenu mnBloques = new JMenu("Bloques");
+		menuBar.add(mnBloques);
+
+		mntmCrearBloque = new JMenuItem("Crear Bloque");
+		mnBloques.add(mntmCrearBloque);
+		mntmCrearBloque.addActionListener(this);
+		mntmEliminarBloque = new JMenuItem("Eliminar Bloque");
+		mnBloques.add(mntmEliminarBloque);
+		mntmEliminarBloque.addActionListener(this);
+		mntmModificarBloque = new JMenuItem("Modificar Bloque");
+		mnBloques.add(mntmModificarBloque);
+		mntmModificarBloque.addActionListener(this);
+		mntmConsultarBloque = new JMenuItem("Consultar Bloque");
+		mnBloques.add(mntmConsultarBloque);
+		mntmConsultarBloque.addActionListener(this);
+
+		JMenu mnCarpetas = new JMenu("Carpetas");
+		menuBar.add(mnCarpetas);
+
+		mntmCrearCarpeta = new JMenuItem("Crear Carpeta");
+		mnCarpetas.add(mntmCrearCarpeta);
+		mntmCrearCarpeta.addActionListener(this);
+		mntmEliminarCarpeta = new JMenuItem("Eliminar Carpeta");
+		mnCarpetas.add(mntmEliminarCarpeta);
+		mntmEliminarCarpeta.addActionListener(this);
+		mntmModificarCarpeta = new JMenuItem("Modificar Carpeta");
+		mnCarpetas.add(mntmModificarCarpeta);
+		mntmModificarCarpeta.addActionListener(this);
+		mntmConsultarCarpeta = new JMenuItem("Consultar Carpeta");
+		mnCarpetas.add(mntmConsultarCarpeta);
+		mntmConsultarCarpeta.addActionListener(this);
+
+	}
+
+	@Override
+	public void actionPerformed(ActionEvent e) {
+
+		// CRUD "BLOQUES" - aviso por consola + conexion con vista
+
+		if (e.getSource() == mntmCrearBloque) {
+			System.out.println("Pantalla para crear Bloque");
+			this.setContentPane(new CrearBloqueVista());
+			setVisible(true);
+			
+		} else if (e.getSource() == mntmEliminarBloque) {
+			System.out.println("Pantalla para eliminar Bloque");
+			this.setContentPane(new EliminarBloqueVista());
+			setVisible(true);
+			
+		} else if (e.getSource() == mntmModificarBloque) {
+			System.out.println("Pantalla para modificar Bloque");
+			this.setContentPane(new ModificarBloqueVista());
+			setVisible(true);
+			
+		} else if (e.getSource() == mntmConsultarBloque) {
+			System.out.println("Pantalla para consultar Bloque");
+			this.setContentPane(new ConsultarBloqueVista());
+			setVisible(true);
+		}
+
+		// CRUD "CARPETAS" - aviso por consola + conexion con vista
+
+		if (e.getSource() == mntmCrearCarpeta) {
+			System.out.println("Pantalla para crear una Carpeta");
+			this.setContentPane(new CrearCarpetaVista());
+			setVisible(true);
+			
+		} else if (e.getSource() == mntmEliminarCarpeta) {
+			System.out.println("Pantalla para eliminar una Carpeta");
+			this.setContentPane(new EliminarCarpetaVista());
+			setVisible(true);
+			
+		} else if (e.getSource() == mntmModificarCarpeta) {
+			System.out.println("Pantalla para modificar una Carpeta");
+			this.setContentPane(new ModificarCarpetaVista());
+			setVisible(true);
+			
+		} else if (e.getSource() == mntmConsultarCarpeta) {
+			System.out.println("Pantalla para consultar una Carpeta");
+			this.setContentPane(new ConsultarCarpetaVista());
+			setVisible(true);
+			
+		}
+	}
+}
