@@ -1,0 +1,4 @@
+Manifest-Version: 1.0
+Main-Class: ies.piobaroja.dam2.accesodatos.mensajeria.Principal
+Class-Path: .
+

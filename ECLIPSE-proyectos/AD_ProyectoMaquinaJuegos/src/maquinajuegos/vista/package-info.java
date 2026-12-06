@@ -1,0 +1,1 @@
+package maquinajuegos.vista;
